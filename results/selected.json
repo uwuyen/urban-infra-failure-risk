@@ -1,0 +1,30 @@
+{
+  "logreg": {
+    "params": {
+      "C": 0.1,
+      "class_weight": "balanced",
+      "penalty": "l2"
+    },
+    "run_id": 11
+  },
+  "tree": {
+    "params": {
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 3,
+      "min_samples_leaf": 1
+    },
+    "run_id": 5
+  },
+  "mlp": {
+    "params": {
+      "activation": "relu",
+      "alpha": 0.1,
+      "hidden_layer_sizes": [
+        32
+      ],
+      "learning_rate_init": 0.01
+    },
+    "run_id": 35
+  }
+}
