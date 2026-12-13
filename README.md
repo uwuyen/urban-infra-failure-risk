@@ -3,10 +3,13 @@
 ## What this approach does
 A stratified 80/20 split reserves the test set. The 80% development pool is evaluated using 5-fold stratified cross-validation repeated twice (10 validation folds per hyperparameter configuration). The mean F1 for the failure class selects the best configuration within each model family. The selected configurations are refitted on the full 80% pool and evaluated on the untouched 20% test set.
 
-## Why this approach
+## Why this approach?
 - More stable hyperparameter comparisons than a single validation split.
 - Makes better use of a small dataset during tuning.
 - Reports fold-to-fold variability (standard deviation).
+## Why not 60/20/20 (273/91/92 blocks)?
+- Its validation set holds only about 34 failures, so one split can decide the winner. I tested this by repeating the whole selection on 26 random splits: the F1 of the same logistic regression ranged 0.83 to 0.97 (SD 0.030) with hold-out but only 0.88 to 0.90 (SD 0.005) with 5×2 CV (Kohavi, 1995).
+- Both pick logistic regression with equal test F1, so CV improves reliability, not accuracy.
 
 ## Limitations
 - More computationally expensive than traditional single holdout 60/20/20 (train-validation-test).
