@@ -22,6 +22,9 @@ A stratified 80/20 split reserves the test set. The 80% development pool is eval
 
 ## Run
 ```bash
+git clone https://github.com/<your-username>/intro-to-ml-urban-failure.git
+cd intro-to-ml-urban-failure
+python -m venv .venv && .venv\Scripts\activate   # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/00_audit_and_clean.py
 python scripts/01_make_split.py
