@@ -39,4 +39,4 @@ python scripts/04_insights.py
 Put `urbandata.csv` in `data/`, or set `URBAN_CSV=/path/to/urbandata.csv`. Results go to `results/`.
 
 ## Methodological notes
-F1 is the primary tuning metric because failures are the minority class and missed failures matter. The winning model is not chosen based on test performance alone but combined with CV/validation evidence and operational considerations.
+F1 is the primary tuning metric because failures are the minority class and missed failures matter. The final model is chosen on cross-validation evidence, stability and interpretability before test evaluation. Test results are reported only and are never used to select a model.
